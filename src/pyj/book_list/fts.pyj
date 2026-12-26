@@ -171,7 +171,7 @@ def sort_field_changed():
     field = component('sort_field').value
     order = current_sort()[1]
     if field is not current_sort()[0] and field is not 'relevance':
-        order = get_session_data().get('last_sort_order')[field] or 'asc'
+        order = (get_session_data().get('last_sort_order') or {})[field] or 'asc'
     set_sort(field, order)
 
 
